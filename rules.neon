@@ -1,0 +1,10 @@
+services:
+    noDependencyInjectionContainersReferences:
+        class: IanFlanagan\PhpstanRules\NoDependencyInjectionContainers\ContainersBan
+        autowired: false
+    -
+        class: IanFlanagan\PhpstanNameBans\BannedReferencesRule
+        arguments:
+            ban: @noDependencyInjectionContainersReferences
+        tags:
+            - phpstan.rules.rule
